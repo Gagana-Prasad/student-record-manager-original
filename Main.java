@@ -6,6 +6,7 @@ System.out.println("Student Record Manager");
 addStudent("Alice");
 addStudent("Bob");
 viewStudents();
+deleteStudent("Alice");
 }
 
 static void addStudent(String name) {
@@ -17,5 +18,9 @@ System.out.println("Student List:");
 for (String s : students) {
 System.out.println(s);
 }
+}
+static void deleteStudent(String name) {
+students.remove(name);
+System.out.println(name + " removed.");
 }
 }

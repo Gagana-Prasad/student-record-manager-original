@@ -9,6 +9,7 @@ viewStudents();
 deleteStudent("Alice");
 countStudents();
 searchStudent("alice");
+updateStudent("bob", "John");
 }
 
 static void addStudent(String name) {
@@ -44,5 +45,17 @@ static void searchStudent(String name) {
     } else {
         System.out.println(name + " not found.");
     }
+}
+
+static void updateStudent(String oldName, String newName) {
+    for (int i = 0; i < students.size(); i++) {
+        if (students.get(i).equalsIgnoreCase(oldName)) {
+            students.set(i, newName);
+            System.out.println(oldName + " updated to " + newName);
+            return;
+        }
+    }
+
+    System.out.println(oldName + " not found.");
 }
 }

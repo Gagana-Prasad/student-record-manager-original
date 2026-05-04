@@ -8,6 +8,7 @@ addStudent("Bob");
 viewStudents();
 deleteStudent("Alice");
 countStudents();
+searchStudent("alice");
 }
 
 static void addStudent(String name) {
@@ -26,5 +27,22 @@ System.out.println(name + " removed.");
 }
 static void countStudents() {
 System.out.println("Total students: " + students.size());
+}
+
+static void searchStudent(String name) {
+    boolean found = false;
+
+    for (String s : students) {
+        if (s.equalsIgnoreCase(name)) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found) {
+        System.out.println(name + " found.");
+    } else {
+        System.out.println(name + " not found.");
+    }
 }
 }
